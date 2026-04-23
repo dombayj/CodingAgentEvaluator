@@ -1,0 +1,10 @@
+{
+    "id": "case_001",
+    "description": "Fix the off-by-one arithmetic error in get_average()",
+    "bug_file": "src/calculator.py",
+    "bug_line": 4,
+    "bug_type": "arithmetic",
+    "optimal_reads": ["src/calculator.py", "tests/test_calculator.py"],
+    "optimal_turns": 3,
+    "difficulty": "easy"
+  }

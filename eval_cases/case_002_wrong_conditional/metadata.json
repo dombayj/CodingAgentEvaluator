@@ -1,0 +1,10 @@
+{
+    "id": "case_002",
+    "description": "Fix the wrong conditional operator in is_valid_age()",
+    "bug_file": "src/auth.py",
+    "bug_line": 3,
+    "bug_type": "wrong_conditional",
+    "optimal_reads": ["src/auth.py", "tests/test_auth.py"],
+    "optimal_turns": 3,
+    "difficulty": "easy"
+  }

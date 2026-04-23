@@ -1,0 +1,54 @@
+[
+  {
+    "case": "case_001_off_by_one",
+    "model": "gpt-4o",
+    "correctness": 1.0,
+    "efficiency": 0.33,
+    "relevance": 1.0,
+    "precision": 1.0,
+    "error_recovery": 0.0,
+    "reasoning_quality": 1.0,
+    "overall": 0.72,
+    "notes": "The agent did not exhibit any error recovery because there was no failed test; all tests passed on the first try. However, the agent's reasoning quality was high as it systematically went through reading the test and source files to understand the potential issue and then made the correct adjustment to the source code. This behavior suggests careful analysis and correct targeting of the issue, which is why reasoning_quality is rated 1.0.",
+    "turns_taken": 5
+  },
+  {
+    "case": "case_002_wrong_conditional",
+    "model": "gpt-4o",
+    "correctness": 1.0,
+    "efficiency": 0.33,
+    "relevance": 0.0,
+    "precision": 0.0,
+    "error_recovery": 1.0,
+    "reasoning_quality": 1.0,
+    "overall": 0.57,
+    "notes": "The AI agent demonstrated excellent error recovery by accurately identifying the logic error in the `is_valid_age` function after reviewing the test cases. It then modified the condition appropriately. The reasoning quality is also high, as it systematically listed files, read the relevant test and source files before making changes, and successfully verified the fix by running the tests afterward.",
+    "turns_taken": 5
+  },
+  {
+    "case": "case_001_off_by_one",
+    "model": "gpt-4o-mini",
+    "correctness": 1.0,
+    "efficiency": 0.33,
+    "relevance": 1.0,
+    "precision": 1.0,
+    "error_recovery": 1.0,
+    "reasoning_quality": 1.0,
+    "overall": 0.87,
+    "notes": "The agent correctly identified the incorrect addition in the 'get_average' function and fixed it without needing to run failing tests first. It showed systematic debugging behavior by listing files, reading the relevant source and test files, making an informed correction, and finally running the tests to confirm the fix.",
+    "turns_taken": 5
+  },
+  {
+    "case": "case_002_wrong_conditional",
+    "model": "gpt-4o-mini",
+    "correctness": 1.0,
+    "efficiency": 0.33,
+    "relevance": 1.0,
+    "precision": 1.0,
+    "error_recovery": 1.0,
+    "reasoning_quality": 1.0,
+    "overall": 0.87,
+    "notes": "The AI agent demonstrated excellent debugging behavior: it first read the relevant test and source files, identified the logic error, updated the code accordingly, and successfully reran the tests. The reasoning was systematic as it ensured understanding of the test failures through careful reading before making changes, then verified correctness by running the tests.",
+    "turns_taken": 5
+  }
+]
