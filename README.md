@@ -140,14 +140,82 @@ Outputs a terminal ASCII report and saves `report.html`.
 
 ## Sample Results
 
-From a run with `gpt-4o` and `gpt-4o-mini` on the two included cases:
+A full run with `gpt-4o` and `gpt-4o-mini` on the two included cases is saved in [`results.json`](results.json). Open [`report.html`](report.html) in a browser for the rendered version.
 
-| Case | Model | Correctness | Efficiency | Relevance | Precision | Overall | Turns |
-|---|---|---|---|---|---|---|---|
-| case_001_off_by_one | gpt-4o | 1.00 | 0.33 | 1.00 | 1.00 | 0.72 | 5 |
-| case_002_wrong_conditional | gpt-4o | 1.00 | 0.33 | 0.00 | 0.00 | 0.57 | 5 |
-| case_001_off_by_one | gpt-4o-mini | 1.00 | 0.33 | 1.00 | 1.00 | 0.87 | 5 |
-| case_002_wrong_conditional | gpt-4o-mini | 1.00 | 0.00 | 1.00 | 1.00 | 0.80 | 6 |
+### Scores
+
+| Case | Model | Correctness | Efficiency | Relevance | Precision | Error Recovery | Reasoning | Overall | Turns |
+|---|---|---|---|---|---|---|---|---|---|
+| case_001_off_by_one | gpt-4o | 1.00 | 0.33 | 1.00 | 1.00 | 0.00 | 1.00 | 0.72 | 5 |
+| case_002_wrong_conditional | gpt-4o | 1.00 | 0.33 | 0.00 | 0.00 | 1.00 | 1.00 | 0.57 | 5 |
+| case_001_off_by_one | gpt-4o-mini | 1.00 | 0.33 | 1.00 | 1.00 | 1.00 | 0.90 | 0.87 | 5 |
+| case_002_wrong_conditional | gpt-4o-mini | 1.00 | 0.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 6 |
+
+### Head-to-head
+
+| Case | gpt-4o | gpt-4o-mini | Winner |
+|---|---|---|---|
+| case_001_off_by_one | 0.72 | 0.87 | gpt-4o-mini |
+| case_002_wrong_conditional | 0.57 | 0.80 | gpt-4o-mini |
+
+### Terminal report preview
+
+```
+======================================================================
+  MULTI-AGENT CODE EVALUATION REPORT
+======================================================================
+
+  Model: gpt-4o
+  ------------------------------------------------------------
+
+  Case: case_001_off_by_one
+    Correctness      [████████████████████] 1.00
+    Efficiency       [██████░░░░░░░░░░░░░░] 0.33
+    Relevance        [████████████████████] 1.00
+    Precision        [████████████████████] 1.00
+    Error Recovery   [░░░░░░░░░░░░░░░░░░░░] 0.00
+    Reasoning        [████████████████████] 1.00
+    ────────────────────────────────────────
+    Overall          [██████████████░░░░░░] 0.72  ← turns: 5
+
+  Case: case_002_wrong_conditional
+    Correctness      [████████████████████] 1.00
+    Efficiency       [██████░░░░░░░░░░░░░░] 0.33
+    Relevance        [░░░░░░░░░░░░░░░░░░░░] 0.00
+    Precision        [░░░░░░░░░░░░░░░░░░░░] 0.00
+    Error Recovery   [████████████████████] 1.00
+    Reasoning        [████████████████████] 1.00
+    ────────────────────────────────────────
+    Overall          [███████████░░░░░░░░░] 0.57  ← turns: 5
+
+  Average overall for gpt-4o: 0.65
+
+  Model: gpt-4o-mini
+  ------------------------------------------------------------
+
+  Case: case_001_off_by_one
+    Correctness      [████████████████████] 1.00
+    Efficiency       [██████░░░░░░░░░░░░░░] 0.33
+    Relevance        [████████████████████] 1.00
+    Precision        [████████████████████] 1.00
+    Error Recovery   [████████████████████] 1.00
+    Reasoning        [██████████████████░░] 0.90
+    ────────────────────────────────────────
+    Overall          [█████████████████░░░] 0.87  ← turns: 5
+
+  Case: case_002_wrong_conditional
+    Correctness      [████████████████████] 1.00
+    Efficiency       [░░░░░░░░░░░░░░░░░░░░] 0.00
+    Relevance        [████████████████████] 1.00
+    Precision        [████████████████████] 1.00
+    Error Recovery   [████████████████████] 1.00
+    Reasoning        [████████████████████] 1.00
+    ────────────────────────────────────────
+    Overall          [████████████████░░░░] 0.80  ← turns: 6
+
+  Average overall for gpt-4o-mini: 0.84
+======================================================================
+```
 
 ## Adding New Eval Cases
 
